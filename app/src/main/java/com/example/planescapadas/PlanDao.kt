@@ -13,8 +13,8 @@ interface PlanDao {
     @Query("SELECT * FROM planes WHERE userId = :uid ORDER BY id DESC")
     suspend fun listar(uid: String): List<Plan>
 
-    // TODO EXAMEN C2: la consulta provisional no borra ninguna fila.
-    @Query("DELETE FROM planes WHERE userId = :uid AND 1 = 0")
+    //Borramos solamente los planes del usuario indicado
+    @Query("DELETE FROM planes WHERE userId = :uid")
     suspend fun borrarTodos(uid: String): Int
 
     @Query("SELECT COUNT(*) FROM planes")
