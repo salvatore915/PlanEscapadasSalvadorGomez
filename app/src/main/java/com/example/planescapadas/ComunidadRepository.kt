@@ -50,13 +50,14 @@ class ComunidadRepository(
     }
 
     fun idConversacion(a: String, b: String): String {
-        // TODO EXAMEN F1: mismo identificador en ambos sentidos.
-        return "$a-$b"
+        //ordenamos los dos UID para que el identificador sea siempre el mismo
+        return listOf(a, b).sorted().joinToString("_")
     }
 
     suspend fun publicarConFoto(texto: String, nombre: String, uri: Uri?) {
         require(texto.isNotBlank())
-        // TODO EXAMEN F2: si hay una imagen, obtener su URL antes de guardar.
-        guardarPost(texto.trim(), nombre, "")
+        //si hay imagen la subimos primero y si ocurre que no hay la URL queda vacia
+        val url = if (uri != null) subirImagen(uri) else ""
+        guardarPost(texto.trim(), nombre, url)
     }
 }
