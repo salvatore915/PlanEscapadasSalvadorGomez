@@ -18,20 +18,29 @@ class ComunidadRepository(
     private val subirImagen: suspend (Uri) -> String
 ) {
     suspend fun iniciar(email: String, clave: String) {
-        // TODO EXAMEN E1: autenticar y esperar el resultado.
+        //ponemos para asignar sesion con correo y contraseña y usamos el wait para esperar el resultado
+        auth.signInWithEmailAndPassword(email, clave).await()
     }
 
     suspend fun guardarPost(texto: String, nombre: String, url: String) {
         require(texto.isNotBlank())
         val uid = requireNotNull(auth.currentUser?.uid)
-        // TODO EXAMEN E2: crear el documento en Firestore.
+        //creamos la publicacion en la collecion post con ID automatico
+        val post = hashMapOf(
+            "autorUid" to uid,
+            "autorNombre" to nombre,
+            "texto" to texto.trim(),
+            "imagenUrl" to url,
+            "fecha" to FieldValue.serverTimestamp()
+        )
+        db.collection("posts").add(post).await()
     }
 
     fun escucharPosts(alDatos: (List<Post>) -> Unit, alError: (String) -> Unit): ListenerRegistration {
-        // TODO EXAMEN E3: corrige orden y límite de la consulta.
+        // escuchamos las 20 publicaciones mas recientes y las ordenamos por fecha de la mas nueva a la mas antigua
         return db.collection("posts")
             .orderBy("fecha", Query.Direction.ASCENDING)
-            .limit(100)
+            .limit(20)
             .addSnapshotListener { s, error ->
                 if (error != null) alError("No se pudo cargar el feed")
                 else alDatos(s?.documents.orEmpty().map { doc ->
