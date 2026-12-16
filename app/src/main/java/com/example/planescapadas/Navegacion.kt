@@ -7,7 +7,8 @@ object Navegacion {
     fun abrirDetalle(context: Context, plan: Plan) {
         val i = Intent(context, DetalleActivity::class.java)
         i.putExtra("TITULO", plan.titulo)
-        // TODO EXAMEN B2: envía también la ciudad.
+        //enviamos  tambien la ciudad a la pantalla de detalle
+        i.putExtra("CIUDAD", plan.ciudad)
         context.startActivity(i)
     }
 }
