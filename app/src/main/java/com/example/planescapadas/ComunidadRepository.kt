@@ -39,7 +39,7 @@ class ComunidadRepository(
     fun escucharPosts(alDatos: (List<Post>) -> Unit, alError: (String) -> Unit): ListenerRegistration {
         // escuchamos las 20 publicaciones mas recientes y las ordenamos por fecha de la mas nueva a la mas antigua
         return db.collection("posts")
-            .orderBy("fecha", Query.Direction.ASCENDING)
+            .orderBy("fecha", Query.Direction.DESCENDING)
             .limit(20)
             .addSnapshotListener { s, error ->
                 if (error != null) alError("No se pudo cargar el feed")
