@@ -15,16 +15,16 @@ class CatalogoViewModel : ViewModel() {
     val estado = _estado.asStateFlow()
 
     fun buscar(consulta: String) = viewModelScope.launch {
-        // TODO EXAMEN D2: activa la carga y limpia los datos/error anteriores.
-        _estado.value = EstadoCatalogo()
+        //ponemos la carga y los datos y los errores anteriores quedan vacios
+        _estado.value = EstadoCatalogo(cargando = true)
         try {
             val datos = repo.buscar(consulta, "demo")
             _estado.value = EstadoCatalogo(datos = datos)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            // TODO EXAMEN D2: estado final de error, sin carga.
-            _estado.value = EstadoCatalogo()
+            //hacemos que si falle se muestre un mensaje de error al terminar la carga
+            _estado.value = EstadoCatalogo(error = "No se pudo cargar el catálogo")
         }
     }
 }
