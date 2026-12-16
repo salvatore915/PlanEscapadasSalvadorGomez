@@ -25,9 +25,14 @@ class PlanAdapter(private val alPulsar: (Plan) -> Unit) : RecyclerView.Adapter<P
         h.titulo.text = plan.titulo
         h.ciudad.text = plan.ciudad
         h.favorito.visibility = if (plan.favorito) View.VISIBLE else View.GONE
-        // TODO EXAMEN B1: reemplaza estas dos líneas por la lógica de imagen completa.
-        Glide.with(h.imagen).clear(h.imagen)
-        h.imagen.visibility = View.GONE
+        // Si el plan tiene foto se muestra y si no pues se limpia y se oculta
+        if (plan.fotoUrl.isNullOrBlank()) {
+            Glide.with(h.imagen).clear(h.imagen)
+            h.imagen.visibility = View.GONE
+        } else {
+            h.imagen.visibility = View.VISIBLE
+            Glide.with(h.imagen).load(plan.fotoUrl).into(h.imagen)
+        }
         h.itemView.setOnClickListener { alPulsar(plan) }
     }
     fun actualizar(nuevos: List<Plan>) {
