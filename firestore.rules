@@ -7,7 +7,7 @@ service cloud.firestore {
         && request.resource.data.autorUid == request.auth.uid
         && request.resource.data.texto is string
         && request.resource.data.texto.size() > 0;
-      //solo puede borrar el usuario con secion que sea el autor de la publicacion
+      //solo puede borrar el usuario con sesion que sea el autor de la publicacion
       allow delete: if request.auth != null
         && resource.data.autorUid == request.auth.uid;
     }
